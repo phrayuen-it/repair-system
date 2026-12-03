@@ -306,6 +306,16 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
     .seg,.tabs{background:#ffffff!important}
     body{background:linear-gradient(135deg,#ecfeff 0%,#f5f3ff 60%,#fdf2f8 100%)!important}
   }
+
+  /* ===== ตกแต่งเพิ่ม: เส้น ECG นิ่ง ไอคอนหัวข้อ ตราหน้าส่งสำเร็จ ===== */
+  .ecg path{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;stroke-width:1.5!important;opacity:.7}
+  .s-ico{display:inline-block;font-style:normal;font-size:1rem;margin-left:2px}
+  .success-logo{display:block;height:44px;width:auto;margin:6px auto 10px;opacity:.95}
+  .photo-tip{margin:8px 0 0;font-size:.9rem}
+
+  /* ให้การ์ดชื่อระบบลอยอยู่เหนือเส้น ECG */
+  .header-inner{z-index:3!important}
+  .title-card{position:relative;z-index:3}
 </style>
 </head>
 <body>
@@ -364,18 +374,18 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
 
     <form id="repairForm" novalidate>
       <section class="card">
-        <h2 class="step-title"><span class="step-num">1</span>เลือกกลุ่มงานของคุณ <span class="req">*</span></h2>
+        <h2 class="step-title"><span class="step-num">1</span><i class="s-ico">🏢</i>เลือกกลุ่มงานของคุณ <span class="req">*</span></h2>
         <label class="field"><select id="department"><option value="">-- กรุณาเลือกกลุ่มงาน --</option></select></label>
       </section>
 
       <section class="card">
-        <h2 class="step-title"><span class="step-num">2</span>ชื่อผู้แจ้ง <span class="req">*</span></h2>
+        <h2 class="step-title"><span class="step-num">2</span><i class="s-ico">👤</i>ชื่อผู้แจ้ง <span class="req">*</span></h2>
         <label class="field"><select id="reporterSel" disabled><option value="">-- เลือกกลุ่มงานก่อน --</option></select></label>
         <label class="field" style="margin-top:10px"><input type="text" id="reporterName" placeholder="พิมพ์ชื่อ-นามสกุล" autocomplete="off" hidden></label>
       </section>
 
       <section class="card">
-        <h2 class="step-title"><span class="step-num">3</span>อาการที่พบ <span class="req">*</span></h2>
+        <h2 class="step-title"><span class="step-num">3</span><i class="s-ico">🔧</i>อาการที่พบ <span class="req">*</span></h2>
         <p class="hint">เลือกได้มากกว่า 1 อย่าง</p>
         <div class="chips" id="symptoms"></div>
         <label class="field" style="margin-top:16px">
@@ -386,7 +396,7 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
       </section>
 
       <section class="card">
-        <h2 class="step-title"><span class="step-num">4</span>ความเร่งด่วน</h2>
+        <h2 class="step-title"><span class="step-num">4</span><i class="s-ico">⏱️</i>ความเร่งด่วน</h2>
         <div class="urgency">
           <label class="u-high"><input type="radio" name="urgency" value="ด่วนมาก"><span>🔴 ด่วนมาก<br><small>กระทบการรักษา</small></span></label>
           <label class="u-mid"><input type="radio" name="urgency" value="ด่วน"><span>🟠 ด่วน<br><small>ทำงานลำบาก</small></span></label>
@@ -395,13 +405,14 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
       </section>
 
       <section class="card">
-        <h2 class="step-title"><span class="step-num">5</span>รูปภาพประกอบ (ไม่บังคับ)</h2>
+        <h2 class="step-title"><span class="step-num">5</span><i class="s-ico">📷</i>รูปภาพประกอบ (ไม่บังคับ)</h2>
         <div class="photo-box" id="photoBox">
           <input type="file" id="photo" accept="image/*">
           <div class="empty">📷 แตะเพื่อถ่ายรูปหรือเลือกรูปจากเครื่อง</div>
           <img id="photoPreview" alt="ตัวอย่างรูป">
         </div>
         <button type="button" class="remove-photo" id="removePhoto">ลบรูปนี้</button>
+        <p class="hint photo-tip">ถ่ายให้เห็นจุดที่เสียและหน้าจอที่ผิดปกติ จะช่วยให้ช่างเตรียมอุปกรณ์ได้ถูกต้อง</p>
       </section>
       <button type="submit" class="btn" id="submitBtn">ส่งแจ้งซ่อม 🚀</button>
       <p class="error" id="errorMsg"></p>
@@ -411,6 +422,7 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
       <div class="check">✓</div>
       <h2 style="margin:0">ส่งแจ้งซ่อมเรียบร้อยแล้ว</h2>
       <p class="hint">กรุณาจดหรือถ่ายรูปเลขใบแจ้งซ่อมนี้ไว้</p>
+      <img id="successLogo" class="success-logo" alt="โรงพยาบาลพระยืน">
       <div class="ticket" id="ticketNo"></div>
       <p class="dup-note" id="dupNote"></p>
       <button class="btn small" id="copyBtn" style="width:100%">คัดลอกเลขใบแจ้งซ่อม</button>
@@ -724,6 +736,7 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
       localStorage.setItem("lastTicket", res.ticketNo);
       localStorage.removeItem("draft");
       $("ticketNo").textContent = res.ticketNo;
+      $("successLogo").src = document.querySelector(".logo").src;
       $("dupNote").textContent = res.duplicate ? "พบการแจ้งซ่อมเดิมที่ส่งไปเมื่อสักครู่ จึงแสดงเลขเดิมให้" : "";
       $("repairForm").style.display = "none";
       $("successCard").style.display = "block";
