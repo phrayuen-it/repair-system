@@ -316,9 +316,39 @@ header::before{content:"";position:absolute;inset:0;background-image:radial-grad
   /* ให้การ์ดชื่อระบบลอยอยู่เหนือเส้น ECG */
   .header-inner{z-index:3!important}
   .title-card{position:relative;z-index:3}
+
+  /* ===== ตกแต่งด้านข้างและพื้นหลังเฉพาะจอคอม ===== */
+  .side{display:none}
+  @media (min-width:1100px){
+    body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(14,116,144,.09) 1px,transparent 1.3px);background-size:26px 26px;pointer-events:none;z-index:0}
+  }
+  @media (min-width:1280px){
+    .side{display:block;position:fixed;top:190px;width:210px;background:rgba(255,255,255,.8);border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(15,23,42,.06);color:#0f172a;font-size:14px;line-height:1.6;z-index:1}
+    .side-l{left:calc(50% - 606px)}
+    .side-r{right:calc(50% - 606px)}
+    .side-h{margin:0 0 8px;font-size:15px;color:#0f766e}
+    .side ol,.side ul{margin:0;padding-left:20px}
+    .side li{margin-bottom:6px}
+  }
 </style>
 </head>
 <body>
+<aside class="side side-l" aria-hidden="false">
+  <h3 class="side-h">วิธีแจ้งซ่อม</h3>
+  <ol>
+    <li>เลือกกลุ่มงานของคุณ</li>
+    <li>เลือกชื่อ แล้วเลือกอาการ</li>
+    <li>กดส่ง แล้วจดเลขใบแจ้งซ่อม</li>
+  </ol>
+</aside>
+<aside class="side side-r" aria-hidden="false">
+  <h3 class="side-h">เคล็ดลับการแจ้ง</h3>
+  <ul>
+    <li>บอกอาการให้ชัดเจน</li>
+    <li>ถ่ายรูปจุดที่เสียและหน้าจอที่ผิดปกติ</li>
+    <li>ห้ามใส่ชื่อหรือข้อมูลของผู้ป่วย</li>
+  </ul>
+</aside>
 <div class="net-banner" id="netBanner" hidden>ไม่มีการเชื่อมต่ออินเทอร์เน็ต ข้อมูลที่กรอกยังอยู่ในเครื่อง</div>
 
 <div class="bg-blob blob-1"></div><div class="bg-blob blob-2"></div><div class="bg-blob blob-3"></div><div class="bg-blob blob-4"></div>
