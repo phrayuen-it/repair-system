@@ -168,7 +168,6 @@ tr:hover td{background:#f8fdff}
   <h2>เข้าสู่ระบบหลังบ้าน</h2>
   <p style="color:#64748b;font-size:.9rem;margin:0">ใช้บัญชี Gmail ที่ผู้ดูแลเพิ่มไว้ในระบบ</p>
   <div id="gBtn" style="display:flex;justify-content:center;margin-top:14px"></div>
-  <button class="btn ghost sm" id="otherAcctBtn" style="margin-top:12px">✏️ ใช้บัญชีอื่น (พิมพ์อีเมลเอง)</button>
     <div class="err" id="gateErr"></div>
 </section>
 
@@ -526,6 +525,7 @@ tr:hover td{background:#f8fdff}
             <textarea id="eNote" rows="3">${esc(t.note)}</textarea></div>
           <div class="actions">
             ${ME.role === "แอดมิน" && t.status !== "ยกเลิก" ? '<button class="btn danger" id="cancelBtn">ยกเลิกงาน</button>' : ""}
+            <a class="btn ghost" target="_blank" rel="noopener" href="https://meet.jit.si/phrayuen-${encodeURIComponent(t.ticketNo)}#config.startAudioOnly=true&config.startWithVideoMuted=true&config.prejoinPageEnabled=false">📞 โทรหาผู้แจ้ง</a>
             <button class="btn ghost" id="mCancel">ปิด</button>
             <button class="btn" id="mSave">บันทึก</button>
           </div>
@@ -708,22 +708,6 @@ tr:hover td{background:#f8fdff}
   $("sDept").addEventListener("change", () => { $("staffFilter").value = $("sDept").value; renderStaff(); });
   $("staffSearch").addEventListener("input", renderStaff);
   $("staffFilter").addEventListener("change", () => { $("sDept").value = $("staffFilter").value || $("sDept").value; renderStaff(); });
-  // ปุ่มใช้บัญชีอื่น: ไปหน้าลงชื่อเข้าใช้ของ Google แบบเลือกบัญชีใหม่ ผู้ใช้พิมพ์อีเมลเองได้
-  $("otherAcctBtn").addEventListener("click", () => {
-    if (GOOGLE_CLIENT_ID.startsWith("PASTE")) return toast("ยังไม่ได้ตั้งค่า Google Login");
-    const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    sessionStorage.setItem("gnonce", nonce);
-    const url = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
-      client_id: GOOGLE_CLIENT_ID,
-      redirect_uri: location.origin + location.pathname,
-      response_type: "id_token",
-      scope: "openid email profile",
-      nonce: nonce,
-      prompt: "select_account"
-    });
-    location.href = url;
-  });
-
   // รับ id_token กลับจาก Google หลังลงชื่อเข้าใช้ด้วยบัญชีใหม่
   function readIdTokenFromHash() {
     if (!location.hash.includes("id_token=")) return false;
